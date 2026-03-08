@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fort Lauderdale · March 17–18, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7B4FA6;
+    --purple-light: #A67CC5;
+    --purple-pale: #EFE6F7;
+    --orange: #E8722A;
+    --orange-light: #F2A06B;
+    --orange-pale: #FDF0E6;
+    --bg: #FDFAF8;
+    --white: #FFFFFF;
+    --dark: #1E1428;
+    --mid: #6B5F7A;
+    --border: #E4D9EF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #1E1428 0%, #2D1F42 50%, #241630 100%);
+    padding: 70px 40px 65px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 60%, rgba(123,79,166,0.45) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 40%, rgba(232,114,42,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(123,79,166,0.2) 0%, transparent 50%);
+  }
+
+  .confetti-strip {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--purple), var(--orange), var(--purple-light), var(--orange-light), var(--purple), var(--orange));
+    background-size: 300% 100%;
+    animation: rainbow 3s linear infinite;
+  }
+
+  @keyframes rainbow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 300% 0%; }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--orange-light);
+    position: relative;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(52px, 9vw, 96px);
+    color: #fff;
+    line-height: 0.92;
+    position: relative;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--purple-light), var(--orange-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-dates {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 20px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .dedications {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+
+  .ded-card {
+    padding: 14px 22px;
+    border-radius: 16px;
+    text-align: left;
+    min-width: 170px;
+  }
+
+  .ded-card.purple {
+    background: rgba(123,79,166,0.25);
+    border: 1px solid rgba(166,124,197,0.4);
+  }
+
+  .ded-card.orange {
+    background: rgba(232,114,42,0.2);
+    border: 1px solid rgba(242,160,107,0.4);
+  }
+
+  .ded-who {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .ded-card.purple .ded-who { color: var(--purple-light); }
+  .ded-card.orange .ded-who { color: var(--orange-light); }
+
+  .ded-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .ded-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .hero-vibe {
+    margin-top: 28px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    position: relative;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+  }
+
+  .hero-vibe strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    margin: 52px 0 8px;
+  }
+
+  .day-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px 8px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .day-pill.day1 {
+    background: var(--purple-pale);
+    color: var(--purple);
+    border: 1px solid #D5BBF0;
+  }
+
+  .day-pill.day2 {
+    background: var(--orange-pale);
+    color: var(--orange);
+    border: 1px solid #F2C9A0;
+  }
+
+  .day-pill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  .day-pill.day1 .day-pill-dot { background: var(--purple); }
+  .day-pill.day2 .day-pill-dot { background: var(--orange); }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  .day-sub {
+    font-size: 13px;
+    color: var(--mid);
+    margin-bottom: 24px;
+  }
+
+  .day-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+    margin-bottom: 30px;
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 62px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 0 18px;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: slideIn 0.4s forwards;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .event:nth-child(1) { animation-delay: 0.05s; }
+  .event:nth-child(2) { animation-delay: 0.1s; }
+  .event:nth-child(3) { animation-delay: 0.15s; }
+  .event:nth-child(4) { animation-delay: 0.2s; }
+  .event:nth-child(5) { animation-delay: 0.25s; }
+  .event:nth-child(6) { animation-delay: 0.3s; }
+  .event:nth-child(7) { animation-delay: 0.35s; }
+  .event:nth-child(8) { animation-delay: 0.4s; }
+
+  .event-time {
+    text-align: right;
+    padding-top: 12px;
+    padding-right: 18px;
+    position: relative;
+  }
+
+  .event-time .hour {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--dark);
+    display: block;
+    line-height: 1.1;
+  }
+
+  .event-time .ampm {
+    font-size: 9px;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .event-time::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 17px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--border);
+    transition: all 0.2s;
+    z-index: 1;
+  }
+
+  .event:hover .event-time::after {
+    border-color: var(--purple);
+    background: var(--purple-pale);
+  }
+
+  .event-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .event:hover .event-card {
+    transform: translateX(4px);
+    box-shadow: 0 6px 24px rgba(123,79,166,0.1);
+    border-color: var(--purple-light);
+  }
+
+  .event.transport .event-card::before { background: linear-gradient(to bottom, var(--purple-light), var(--purple)); }
+  .event.hotel .event-card::before     { background: linear-gradient(to bottom, #FFB347, var(--orange)); }
+  .event.food .event-card::before      { background: linear-gradient(to bottom, var(--orange-light), var(--orange)); }
+  .event.leisure .event-card::before   { background: linear-gradient(to bottom, var(--purple-light), var(--purple)); }
+  .event.cocktail .event-card::before  { background: linear-gradient(to bottom, var(--orange-light), var(--orange)); }
+  .event.activity .event-card::before  { background: linear-gradient(to bottom, #C5A0E8, var(--purple)); }
+  .event.dinner .event-card::before    { background: linear-gradient(to bottom, var(--orange), #C4501A); }
+  .event.nightlife .event-card::before { background: linear-gradient(to bottom, var(--purple), #4A2878); }
+  .event.sacred .event-card::before    { background: linear-gradient(135deg, var(--purple-light), var(--orange-light)); }
+
+  .event-icon {
+    float: right;
+    font-size: 18px;
+    margin-left: 8px;
+    line-height: 1;
+  }
+
+  .event-type-tag {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .event.transport .event-type-tag { color: var(--purple); }
+  .event.hotel .event-type-tag      { color: var(--orange); }
+  .event.food .event-type-tag       { color: var(--orange); }
+  .event.leisure .event-type-tag    { color: var(--purple); }
+  .event.cocktail .event-type-tag   { color: var(--orange); }
+  .event.activity .event-type-tag   { color: var(--purple); }
+  .event.dinner .event-type-tag     { color: var(--orange); }
+  .event.nightlife .event-type-tag  { color: var(--purple); }
+  .event.sacred .event-type-tag     { color: var(--purple); }
+
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.25;
+  }
+
+  .event-address {
+    font-size: 11px;
+    color: var(--mid);
+    margin-top: 3px;
+  }
+
+  .event-note {
+    font-size: 12.5px;
+    color: #7a5e8a;
+    margin-top: 7px;
+    line-height: 1.55;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .duration-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+    background: var(--purple-pale);
+    border: 1px solid #D5BBF0;
+    border-radius: 100px;
+    padding: 2px 10px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .event.sacred .event-card {
+    background: linear-gradient(135deg, #F9F4FF 0%, #FFF5EE 100%);
+    border-color: #D5BBF0;
+  }
+
+  .day-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 46px;
+  }
+
+  .day-divider::before, .day-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .day-divider-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  .day-divider-gem {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--orange));
+  }
+
+  footer {
+    background: linear-gradient(135deg, #1E1428 0%, #2D1F42 100%);
+    padding: 50px 24px 44px;
+    text-align: center;
+    margin-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(123,79,166,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(232,114,42,0.25) 0%, transparent 50%);
+  }
+
+  .footer-confetti {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--purple), var(--orange-light), var(--purple-light), var(--orange));
+    background-size: 300% 100%;
+    animation: rainbow 3s linear infinite;
+  }
+
+  .footer-emoji {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 16px;
+    position: relative;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .footer-names {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .footer-name {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+
+  .footer-name.purple {
+    background: rgba(123,79,166,0.3);
+    color: var(--purple-light);
+    border: 1px solid rgba(166,124,197,0.3);
+  }
+
+  .footer-name.orange {
+    background: rgba(232,114,42,0.25);
+    color: var(--orange-light);
+    border: 1px solid rgba(242,160,107,0.3);
+  }
+
+  .footer-byline {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-top: 24px;
+    position: relative;
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 56px 20px 50px; }
+    .dedications { flex-direction: column; align-items: center; }
+    .timeline::before { left: 52px; }
+    .event { grid-template-columns: 52px 1fr; }
+    .footer-names { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="confetti-strip"></div>
+  <p class="hero-eyebrow">✨ A Celebration Trip ✨</p>
+  <h1>Fort<br><em>Lauderdale!</em></h1>
+  <p class="hero-dates">March 17 – 18, 2026</p>
+
+  <div class="dedications">
+    <div class="ded-card purple">
+      <div class="ded-who">Claudia celebrates</div>
+      <div class="ded-name">Mamita 💜</div>
+      <div class="ded-label">Her birthday in heaven</div>
+    </div>
+    <div class="ded-card orange">
+      <div class="ded-who">Quin celebrates</div>
+      <div class="ded-name">Daddy 🧡</div>
+      <div class="ded-label">His birthday in heaven</div>
+    </div>
+  </div>
+
+  <p class="hero-vibe">Two best friends · Two beloved parents · <strong>One unforgettable trip</strong></p>
+</div>
+
+<div class="container">
+
+  <!-- DAY 1 -->
+  <div class="day-header">
+    <div class="day-pill day1"><span class="day-pill-dot"></span>Day One · Tuesday, March 17</div>
+  </div>
+  <div class="day-title">Arrive, Explore & Celebrate! 🎉</div>
+  <div class="day-sub">The fun begins the moment we board the train.</div>
+  <div class="day-rule"></div>
+
+  <div class="timeline">
+
+    <div class="event transport">
+      <div class="event-time">
+        <span class="hour">9:20</span>
+        <span class="ampm">am</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🚆</span>
+        <div class="event-type-tag">Brightline · Departure</div>
+        <div class="event-name">Orlando → Fort Lauderdale</div>
+        <div class="event-address">Brightline Orlando · Orlando, FL 32827</div>
+        <div class="event-note">Sit back, relax, and let the adventure begin! Arriving 12:15 PM · 101 NW 2nd Ave.</div>
+      </div>
+    </div>
+
+    <div class="event hotel">
+      <div class="event-time">
+        <span class="hour">12:30</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🏨</span>
+        <div class="event-type-tag">Check-In</div>
+        <a href="https://www.marriott.com/en-us/hotels/fllld-fairfield-inn-and-suites-fort-lauderdale-downtown-las-olas/overview/" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Fairfield by Marriott – Downtown / Las Olas</div></a>
+        <div class="event-address">30 S Federal Hwy, Fort Lauderdale, FL 33301</div>
+        <div class="event-note">Drop the bags and get ready to explore!</div>
+      </div>
+    </div>
+
+    <div class="event food">
+      <div class="event-time">
+        <span class="hour">1:00</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🍽️</span>
+        <div class="event-type-tag">Lunch</div>
+        <a href="https://www.hatchbrunch.com/location/ft-lauderdale/" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Hatch</div></a>
+        <div class="event-address">715 N Federal Hwy, Fort Lauderdale, FL 33304</div>
+      </div>
+    </div>
+
+    <div class="event leisure">
+      <div class="event-time">
+        <span class="hour">2:30</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🛍️</span>
+        <div class="event-type-tag">Leisure</div>
+        <div class="event-name">Dilly Dally on Las Olas</div>
+        <div class="event-address">Las Olas Blvd, Fort Lauderdale, FL 33301</div>
+        <div class="event-note">Stroll, explore, laugh, and soak in every beautiful moment together!</div>
+        <span class="duration-badge">Until 3:00 PM</span>
+      </div>
+    </div>
+
+    <div class="event cocktail">
+      <div class="event-time">
+        <span class="hour">4:30</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🍹</span>
+        <div class="event-type-tag">Cocktails & Bites</div>
+        <a href="https://nomanslandparlor.com" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">No Man's Land Cocktail Parlor & Eatery</div></a>
+        <div class="event-address">666 N Federal Hwy, Fort Lauderdale, FL 33304</div>
+        <div class="event-note">Raise a glass to Mamita and Daddy — they'd love this one!</div>
+      </div>
+    </div>
+
+    <div class="event activity">
+      <div class="event-time">
+        <span class="hour">5:30</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🕯️</span>
+        <div class="event-type-tag">Experience</div>
+        <a href="https://sevenlayerfl.com" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Candle Making Class</div></a>
+        <div class="event-address">612 NW 9th Ave Suite B, Fort Lauderdale, FL 33311</div>
+        <div class="event-note">We'll pour love into every candle — a beautiful keepsake to bring home!</div>
+        <span class="duration-badge">Until 7:00 PM</span>
+      </div>
+    </div>
+
+    <div class="event dinner">
+      <div class="event-time">
+        <span class="hour">7:30</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🌅</span>
+        <div class="event-type-tag">Rooftop Dinner</div>
+        <a href="https://nuberooftop.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Nubé Rooftop</div></a>
+        <div class="event-address">505 N Fort Lauderdale Beach Blvd, 26th Floor, FL 33304</div>
+        <div class="event-note">Dinner in the sky! Toast to the night, to our parents, and to this magical friendship.</div>
+      </div>
+    </div>
+
+    <div class="event nightlife">
+      <div class="event-time">
+        <span class="hour">10:00</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🌙</span>
+        <div class="event-type-tag">Nightcap</div>
+        <a href="https://www.piertoplounge.com" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Pier Top</div></a>
+        <div class="event-address">2301 SE 17th St, Fort Lauderdale, FL 33316</div>
+        <div class="event-note">Stars overhead, city lights all around — the perfect close to a perfect day!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="day-divider">
+    <div class="day-divider-inner"><span class="day-divider-gem"></span> Day Two <span class="day-divider-gem"></span></div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-header">
+    <div class="day-pill day2"><span class="day-pill-dot"></span>Day Two · Wednesday, March 18</div>
+  </div>
+  <div class="day-title">A Sacred Morning & Safe Journey Home 🌸</div>
+  <div class="day-sub">A meaningful, joy-filled morning before we carry our hearts back home.</div>
+  <div class="day-rule"></div>
+
+  <div class="timeline">
+
+    <div class="event sacred">
+      <div class="event-time">
+        <span class="hour">8:30</span>
+        <span class="ampm">am</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🌊</span>
+        <div class="event-type-tag">Ancestral Veneration</div>
+        <div class="event-name">Las Olas Beach — Honoring Our Loved Ones</div>
+        <div class="event-address">Las Olas Beach, Fort Lauderdale, FL</div>
+        <div class="event-note">We'll bring photos of Mamita and Daddy along with offerings to the water — a beautiful, joyful ceremony of love and gratitude. Thank you for making us who we are. 💜🧡</div>
+        <span class="duration-badge">Until 10:30 AM</span>
+      </div>
+    </div>
+
+    <div class="event food">
+      <div class="event-time">
+        <span class="hour">11:00</span>
+        <span class="ampm">am</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🥐</span>
+        <div class="event-type-tag">Brunch</div>
+        <a href="https://www.cafebastilledowntown.com" target="_blank" style="text-decoration:none; color:inherit;"><div class="event-name">Café Bastille</div></a>
+        <div class="event-address">704 SE 1st St, Fort Lauderdale, FL 33301</div>
+        <div class="event-note">A little Parisian joy to celebrate a beautiful morning — we definitely deserve the croissants!</div>
+      </div>
+    </div>
+
+    <div class="event hotel">
+      <div class="event-time">
+        <span class="hour">12:00</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🧳</span>
+        <div class="event-type-tag">Check-Out</div>
+        <div class="event-name">Fairfield by Marriott – Downtown / Las Olas</div>
+        <div class="event-address">30 S Federal Hwy, Fort Lauderdale, FL 33301</div>
+      </div>
+    </div>
+
+    <div class="event transport">
+      <div class="event-time">
+        <span class="hour">2:45</span>
+        <span class="ampm">pm</span>
+      </div>
+      <div class="event-card">
+        <span class="event-icon">🚆</span>
+        <div class="event-type-tag">Brightline · Departure</div>
+        <div class="event-name">Fort Lauderdale → Orlando</div>
+        <div class="event-address">Brightline Fort Lauderdale · 101 NW 2nd Ave</div>
+        <div class="event-note">Arriving Orlando at 3:00 PM — heading home with full hearts, big smiles, and memories to last forever! 🎉</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-confetti"></div>
+  <p class="footer-quote">
+    "We celebrate them not just because they were ours,<br>
+    but because they made us who we are —<br>
+    and <em>that</em> is worth every joy."
+  </p>
+  <div class="footer-names">
+    <span class="footer-name purple">💜 Claudia & Mamita</span>
+    <span class="footer-name orange">🧡 Quin & Daddy</span>
+  </div>
+  <p class="footer-byline">Fort Lauderdale · March 17–18, 2026</p>
+</footer>
+
+</body>
+</html>
